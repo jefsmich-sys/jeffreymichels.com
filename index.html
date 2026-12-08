@@ -4,15 +4,17 @@
 <head>
 <meta charset="utf-8">
 <title>Jeff Michels</title>
-<meta name="claude:search" content="Personal website and portfolio. Visitors choose one of three doors that swing open, for hotels, innovation and estates, each a differently designed site. Includes four clickable case study decks, a biography, and a picture check before the booking and email links appear.">
+<meta name="claude:search" content="Personal website and portfolio. Visitors choose one of three doors that open, for hotels, innovation and estates, each a differently designed site. Includes four clickable case study decks, a biography, and a picture check before the booking and email links appear.">
 <meta name="description" content="Jeff Michels is a chief of staff, hotelier and builder of AI workflows. He makes beautiful things work.">
+<link rel="preload" as="image" href="img-wes.jpg" media="(min-aspect-ratio:1/1)">
+<link rel="preload" as="image" href="img-wesm.jpg" media="(max-aspect-ratio:1/1)">
 <meta name="copyright" content="© 2026 Jeff Michels. All rights reserved.">
 <meta name="robots" content="noai, noimageai">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="Jeff Michels">
 <meta property="og:description" content="I make beautiful things work.">
 <meta property="og:url" content="https://jeffreymichels.com/">
-<meta property="og:image" content="https://jeffreymichels.com/img-wall.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="https://jeffreymichels.com/img-share.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f9c6a1'/%3E%3Cpath d='M9 7h14l4 8v12H5V15z' fill='%233f5d73'/%3E%3Cpath d='M12 27v-7a4 4 0 0 1 8 0v7z' fill='%23fff'/%3E%3C/svg%3E">
 <style>
 /* VOICE: dry, warm, a host showing you round.
@@ -44,33 +46,41 @@ img{display:block;max-width:100%;height:auto} .wrap{max-width:1200px;margin:auto
 </head>
 <body>
 <style>
-/* ENTRANCE: one sunlit wall, three doors that swing on their hinges; each shows its own world behind it. */
+/* ENTRANCE: a dapper hotel corridor in dusty blue and walnut, dead symmetrical; three doors, three stop-motion characters who come out to greet you. */
+@font-face{font-family:Lob;src:url(fonts-lobster.woff2) format('woff2');font-display:swap}@font-face{font-family:JostI;src:url(fonts-josti.woff2) format('woff2');font-display:swap}@font-face{font-family:PlayI;src:url(fonts-playfairi.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Jost;src:url(fonts-jost.woff2) format('woff2');font-weight:600;font-display:swap}
 [hidden]{display:none!important}
-#entrance{background:var(--sky);height:100svh;min-height:620px;max-height:1080px;overflow:hidden;position:relative}
-.stage{height:100%;display:flex;flex-direction:column;transition:transform 1s cubic-bezier(.6,0,.8,.4),opacity .4s .6s}
-.stage.in{opacity:0}
-.hello{text-align:center;padding:clamp(22px,5vh,60px) 20px 0}.hello>span{font:400 22px var(--d)}
-.hello h1{font-size:clamp(36px,5.6vw,70px);margin:clamp(12px,3vh,30px) 0 12px}.hello p{margin:0 auto;font-size:19px}
-.doors{flex:1;min-height:0;display:flex;justify-content:center;align-items:flex-end;gap:clamp(14px,7vw,110px);padding:clamp(20px,4vh,44px) 14px 0;position:relative}
-.door{display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;text-decoration:none;text-align:center;flex:0 1 220px;position:relative;z-index:1}
-.jamb{position:relative;display:block;height:min(46vh,430px);aspect-ratio:1/2;max-width:100%;perspective:900px;border:solid #fff;border-width:9px 9px 0;box-shadow:0 0 0 2px #e3a67e,10px 0 24px #a0522d33}
-.door.arch .jamb{border-radius:999px 999px 0 0}.door.arch .jamb>*{border-radius:999px 999px 0 0}
-.jamb svg{position:absolute;inset:0;width:100%;height:100%;display:block}.view{position:absolute;inset:0;overflow:hidden;background:#fff}
-.leaf{position:absolute;inset:0;transform-origin:0 50%;transition:transform .75s cubic-bezier(.3,.1,.2,1);backface-visibility:visible;overflow:hidden}
-.door:hover .leaf,.door:focus-visible .leaf{transform:rotateY(-38deg)}.door.open .leaf{transform:rotateY(-104deg)}
-.step{background:#12202b;color:#fff;width:100%}.name{display:block;font:400 clamp(21px,2.4vw,32px)/1.1 var(--d);color:#fff;padding-top:22px}.sub{display:block;font-size:15px;line-height:1.35;color:#cfdde6;padding-top:6px}
-.lbl{height:128px;flex:none}.door:focus-visible{outline-color:#fff}
-.doors::after{content:"";position:absolute;left:0;right:0;bottom:0;height:128px;background:#12202b}
-@media(max-width:600px){.hello{text-align:left}.hello p{margin:0}.jamb{height:auto;width:100%;aspect-ratio:1/2.9;max-height:50svh;border-width:6px 6px 0}.door{flex:1}.sub{font-size:14px}.lbl,.doors::after{height:140px}.doors{gap:12px}}
+#entrance{background:#9dbcb8;height:100svh;min-height:520px;overflow:hidden;position:relative;color:#33211a}
+.stage{position:absolute;inset:0;transition:transform 1.1s cubic-bezier(.6,0,.8,.4),opacity .4s .7s}.stage.in{opacity:0}
+.set{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:max(100vw,220svh);aspect-ratio:2.2;background:url(img-wes.jpg) 50% 100%/100% 100%}
+.door{position:absolute;top:40.17%;width:8.871%;height:46.13%;perspective:1400px;background:#33211a;outline-offset:6px}.door:focus-visible{outline:3px solid #33211a}
+.door .view{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.leaf{position:absolute;inset:0;transform-origin:0 50%;transition:transform .95s cubic-bezier(.35,.05,.2,1);z-index:1;box-shadow:0 0 8px #33211a66;animation:ajar 3.1s cubic-bezier(.4,0,.2,1) var(--w)}.leaf img{width:100%;height:100%;object-fit:fill}
+@keyframes ajar{0%,100%{transform:none}20%,78%{transform:rotateY(-96deg)}}
+.actor{position:absolute;left:0;top:0;pointer-events:none;opacity:0}.actor i{position:absolute;inset:0;background-size:600% 100%}.actor.dog::before,.actor.goose::before,.actor.robot::before{content:"";position:absolute;left:18%;right:18%;height:6%;background:#0d172666;border-radius:50%;filter:blur(3px)}.actor.dog::before{top:71%}.actor.goose::before,.actor.robot::before{top:86%}
+.actor.cloche i{background:url(img-cloche.webp) 50%/contain no-repeat}.actor b{position:absolute;inset:0;display:grid;place-items:center;font:600 1em Jost,Futura,sans-serif;color:#33211a}.actor.bonk b{background:#e8ae3a;clip-path:polygon(50% 0,60% 22%,82% 8%,80% 32%,100% 36%,84% 52%,98% 70%,76% 70%,74% 94%,57% 78%,42% 100%,36% 77%,14% 88%,20% 66%,0 58%,17% 45%,4% 24%,29% 27%,32% 6%,45% 21%)}.actor.honk b{background:#fbeccb;border-radius:50%;inset:22% 0}
+.d0{--w:.6s}.d1{--w:.9s}.d2{--w:1.2s}
+.d0{left:28.2258%}.d1{left:45.5645%}.d2{left:62.9032%}
+@media(hover:hover){.door:hover{z-index:3}.door:hover .leaf{transform:rotateY(-34deg)}.door:hover .gate{transform:none;width:66%}}
+.door.open{z-index:3}.door:focus-visible .leaf{transform:rotateY(-34deg)}.door:focus-visible .gate{transform:none;width:66%}.door.open .leaf{transform:rotateY(-102deg)!important;animation:none}.door.open .gate{transform:none!important;width:13%}.door.open .car{animation:none}
+.dial{position:absolute;left:50%;bottom:83.6%;width:12.6%;aspect-ratio:1044/518;transform:translateX(-50%);filter:drop-shadow(0 4px 5px #33211a55)}.dial img{position:absolute;inset:0;width:100%;height:100%}
+.needle{transform-origin:50% 94%;transform:rotate(-72deg);animation:floors 12s cubic-bezier(.45,0,.3,1)}
+@keyframes floors{0%{transform:rotate(0)}7.5%,34%{transform:rotate(-72deg)}42%,46%{transform:rotate(-24deg)}57%,61%{transform:rotate(72deg)}66%,69%{transform:rotate(24deg)}78%,82%{transform:rotate(-48deg)}90%{transform:rotate(-72deg)}}
+.shaft{position:absolute;inset:0;overflow:hidden;background:linear-gradient(90deg,#0000 31%,#0f0a08 31% 32.5%,#0000 32.5% 67%,#0f0a08 67% 68.5%,#0000 68.5%),linear-gradient(90deg,#000a,#0000 30% 70%,#000a),repeating-linear-gradient(0deg,#1c120e 0 2px,#0000 2px 5%),#4a3026}
+.car{animation:lift 12s cubic-bezier(.45,0,.3,1)}@keyframes lift{0%{transform:translateY(-101%)}7.5%,34%{transform:none}43%,81%{transform:translateY(-101%)}90%,100%{transform:none}}
+.leaf.gate{right:auto;width:100%;box-shadow:none;animation-name:cage;transition:width .95s cubic-bezier(.35,.05,.2,1);filter:drop-shadow(2px 3px 2px #0008)}.gate svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.gate path{fill:none;vector-effect:non-scaling-stroke;stroke:#6d4713;stroke-width:calc(var(--sw)*.0021)}.gate path+path{stroke:#d9a748;stroke-width:calc(var(--sw)*.0012)}.gate path+.k{stroke:#6d4713;stroke-width:calc(var(--sw)*.0021)}.gate .bar{stroke-width:calc(var(--sw)*.0032)}.gate path+.bar{stroke-width:calc(var(--sw)*.002)}
+@keyframes cage{0%,100%{width:100%}20%,78%{width:15%}}
+.sg{position:absolute;top:22.75%;width:9.95%;height:5.95%;display:grid;place-items:center;pointer-events:none;color:#33211a;line-height:1;white-space:nowrap;font-size:calc(var(--sw)*.0165)}
+.set{--sw:max(100vw,220svh)}.s0{left:27.65%;font-family:Lob;font-size:calc(var(--sw)*.0195)}.s1{left:45.02%;font-family:JostI;font-size:calc(var(--sw)*.0168)}.s2{left:62.4%;font-family:PlayI;font-size:calc(var(--sw)*.0176)}
+#again,.hello p{font:600 clamp(14px,min(1.4vw,2.4svh),18px)/1.2 JostI,Futura,sans-serif;color:#fbeccb}
+#again{position:absolute;z-index:5;right:max(2vw,14px);bottom:max(.6svh,env(safe-area-inset-bottom));background:none;border:0;min-height:44px;padding:0 10px;cursor:pointer}#again:hover{text-decoration:underline}
+.hello{position:absolute;inset:auto 0 max(.6svh,env(safe-area-inset-bottom));z-index:4;pointer-events:none;height:44px;display:grid;place-items:center;color:#fbeccb}
+.hello p{position:absolute;left:max(2vw,14px);top:0;height:44px;display:flex;align-items:center;margin:0;padding-inline:10px}
+.hello h1{font:400 clamp(22px,min(2.8vw,4.6svh),44px)/1 Lob,Georgia,serif}
+@media(max-aspect-ratio:1/1){.set{--sw:max(100vw,46.2svh);width:var(--sw);aspect-ratio:900/1948;background-image:url(img-wesm.jpg)}.door{top:60.098%;width:22.358%;height:30.806%}.d0{left:5.0813%}.d1{left:38.8211%}.d2{left:72.561%}.dial{width:58%;bottom:52.6%}.gate path{stroke-width:calc(var(--sw)*.0055)}.gate path+path{stroke-width:calc(var(--sw)*.003)}.sg{top:50.85%;height:3.2%;width:25.2%}.s0{left:3.55%;font-size:calc(var(--sw)*.05)}.s1{left:37.4%;font-size:calc(var(--sw)*.042)}.s2{left:71.25%;font-size:calc(var(--sw)*.044)}.hello{inset:0 0 auto;height:auto;padding:6svh 20px 0;color:#33211a;text-align:center}.hello h1{font-size:clamp(40px,min(12vw,6svh),104px)}.hello p{position:static;height:auto;display:block;color:inherit;font-size:20px;margin:0 0 12px}#again{right:auto;left:50%;transform:translateX(-50%)}}
+@media(min-aspect-ratio:29/50) and (max-aspect-ratio:1/1){.dial{width:min(38%,30svh)}.hello{inset:auto 0 max(.6svh,env(safe-area-inset-bottom));height:44px;padding:0;color:#fbeccb}.hello h1{font-size:clamp(24px,4vw,44px)}.hello p{position:absolute;height:44px;display:flex;margin:0;font-size:17px}#again{left:auto;right:14px;transform:none}}
 </style>
-<div id="entrance" data-site="Jeff Michels"><div class="stage" id="stage">
-  <div class="hello"><span>Jeff Michels</span><h1>I make beautiful things work.</h1><p>Choose a door.</p></div>
-  <nav class="doors" aria-label="Choose a door">
-    <a class="door" href="#hotels"><span class="jamb"><span class="view"><svg viewBox="0 0 100 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#1d3252" d="M0 0h100v200H0z"/><path fill="#2c4770" d="M16 56h68v50H16z"/><g fill="#ffb27a"><path d="M22 62h3v8h-3zM34 62h3v8h-3zM46 62h3v8h-3zM70 62h3v8h-3zM22 78h3v8h-3zM46 78h3v8h-3zM58 78h3v8h-3zM70 78h3v8h-3zM34 93h3v8h-3zM58 93h3v8h-3zM70 93h3v8h-3z"/><path d="M36 30q0-14 14-14t14 14zM42 130q0-9 8-9t8 9z"/></g><path stroke="#ffb27a" stroke-width="2" d="M50 0v18"/><path fill="#ffb27a" opacity=".18" d="M37 30h26l26 102H11z"/><path fill="#fff" d="M8 130h84v6H8z"/><path fill="#b98550" d="M12 136h76v44H12z"/><path fill="#0f1d33" d="M0 178h100v22H0z"/></svg></span><span class="leaf"><svg viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#c9593a" d="M0 0h100v200H0z"/><path fill="#b44b2e" d="M14 14h72v74H14zM14 104h72v80H14z"/><path fill="#d56b4b" d="M18 18h64v66H18zM18 108h64v72H18z"/><circle cx="50" cy="44" r="11" fill="#fff1d6"/><path fill="#12202b" d="M46 40h3v8h-3zM51 40h3v8h-3z"/><circle cx="88" cy="97" r="4.500" fill="#f3cf86"/></svg></span></span><span class="lbl"><span class="name">Hotels</span><span class="sub">Design, guests, revenue</span></span></a>
-    <a class="door" href="#innovation"><span class="jamb"><span class="view"><svg viewBox="0 0 100 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#f4f7ff" d="M0 0h100v200H0z"/><g stroke="#1f46e0" stroke-width="2.500"><path d="M24 40l30 22 24-28M54 62l-18 40M54 62l26 26"/></g><g fill="#1f46e0"><circle cx="24" cy="40" r="8"/><circle cx="78" cy="34" r="6"/><circle cx="54" cy="62" r="11"/><circle cx="36" cy="102" r="7"/><circle cx="80" cy="88" r="9"/></g><path fill="#1f46e0" d="M0 176h100v24H0z"/></svg></span><span class="leaf"><svg viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#1f46e0" d="M0 0h100v200H0z"/><circle cx="50" cy="58" r="24" fill="#1636b4"/><circle cx="50" cy="58" r="20" fill="#dfe7ff"/><path fill="#fff" d="M38 48l12-8 12 6-26 24-4-8z"/><path fill="#fff" d="M84 84h5v40h-5z"/></svg></span></span><span class="lbl"><span class="name">Innovation</span><span class="sub">Strategy, AI, ventures</span></span></a>
-    <a class="door arch" href="#estates"><span class="jamb"><span class="view"><img src="img-rooms.jpg" alt="" style="width:100%;height:100%;object-fit:cover;object-position:49% 50%"></span><span class="leaf"><svg viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#1c1513" d="M0 0h100v200H0z"/><path fill="none" stroke="#4a3b33" stroke-width="3" d="M16 92V52q0-36 34-36t34 36v40zM16 106h68v78H16zM50 106v78"/><circle cx="50" cy="66" r="8" fill="none" stroke="#e0bd74" stroke-width="3.500"/><circle cx="50" cy="56" r="4" fill="#e0bd74"/><circle cx="90" cy="102" r="4" fill="#e0bd74"/></svg></span></span><span class="lbl"><span class="name">Estates</span><span class="sub">Private service</span></span></a>
-  </nav>
-</div></div>
+<div id="entrance" data-site="Jeff Michels"><div class="stage" id="stage"><div class="set"><span class="dial" role="img" aria-label="JM"><img src="img-dialE.webp" alt=""><img class="needle" src="img-dialN.webp" alt=""><img src="img-dialF.webp" alt=""></span><span class="sg s0" aria-hidden="true">Hotels</span><span class="sg s1" aria-hidden="true">Innovation</span><span class="sg s2" aria-hidden="true">Estates</span><a class="door d0" href="#hotels" aria-label="Hotels"><img class="view" src="img-suite.jpg" alt=""><span class="leaf"><img src="img-wlh.jpg" alt=""></span></a><a class="door d1" href="#innovation" aria-label="Innovation"><span class="shaft"><img class="view car" src="img-car.jpg" alt=""></span><span class="leaf gate"><svg viewBox="0 0 100 236" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 0.0L16.7 39.3M16.7 0.0L0.0 39.3M0.0 39.3L16.7 78.7M16.7 39.3L0.0 78.7M0.0 78.7L16.7 118.0M16.7 78.7L0.0 118.0M0.0 118.0L16.7 157.3M16.7 118.0L0.0 157.3M0.0 157.3L16.7 196.7M16.7 157.3L0.0 196.7M0.0 196.7L16.7 236.0M16.7 196.7L0.0 236.0M16.7 0.0L33.3 39.3M33.3 0.0L16.7 39.3M16.7 39.3L33.3 78.7M33.3 39.3L16.7 78.7M16.7 78.7L33.3 118.0M33.3 78.7L16.7 118.0M16.7 118.0L33.3 157.3M33.3 118.0L16.7 157.3M16.7 157.3L33.3 196.7M33.3 157.3L16.7 196.7M16.7 196.7L33.3 236.0M33.3 196.7L16.7 236.0M33.3 0.0L50.0 39.3M50.0 0.0L33.3 39.3M33.3 39.3L50.0 78.7M50.0 39.3L33.3 78.7M33.3 78.7L50.0 118.0M50.0 78.7L33.3 118.0M33.3 118.0L50.0 157.3M50.0 118.0L33.3 157.3M33.3 157.3L50.0 196.7M50.0 157.3L33.3 196.7M33.3 196.7L50.0 236.0M50.0 196.7L33.3 236.0M50.0 0.0L66.7 39.3M66.7 0.0L50.0 39.3M50.0 39.3L66.7 78.7M66.7 39.3L50.0 78.7M50.0 78.7L66.7 118.0M66.7 78.7L50.0 118.0M50.0 118.0L66.7 157.3M66.7 118.0L50.0 157.3M50.0 157.3L66.7 196.7M66.7 157.3L50.0 196.7M50.0 196.7L66.7 236.0M66.7 196.7L50.0 236.0M66.7 0.0L83.3 39.3M83.3 0.0L66.7 39.3M66.7 39.3L83.3 78.7M83.3 39.3L66.7 78.7M66.7 78.7L83.3 118.0M83.3 78.7L66.7 118.0M66.7 118.0L83.3 157.3M83.3 118.0L66.7 157.3M66.7 157.3L83.3 196.7M83.3 157.3L66.7 196.7M66.7 196.7L83.3 236.0M83.3 196.7L66.7 236.0M83.3 0.0L100.0 39.3M100.0 0.0L83.3 39.3M83.3 39.3L100.0 78.7M100.0 39.3L83.3 78.7M83.3 78.7L100.0 118.0M100.0 78.7L83.3 118.0M83.3 118.0L100.0 157.3M100.0 118.0L83.3 157.3M83.3 157.3L100.0 196.7M100.0 157.3L83.3 196.7M83.3 196.7L100.0 236.0M100.0 196.7L83.3 236.0"/><path d="M0.0 0.0L16.7 39.3M16.7 0.0L0.0 39.3M0.0 39.3L16.7 78.7M16.7 39.3L0.0 78.7M0.0 78.7L16.7 118.0M16.7 78.7L0.0 118.0M0.0 118.0L16.7 157.3M16.7 118.0L0.0 157.3M0.0 157.3L16.7 196.7M16.7 157.3L0.0 196.7M0.0 196.7L16.7 236.0M16.7 196.7L0.0 236.0M16.7 0.0L33.3 39.3M33.3 0.0L16.7 39.3M16.7 39.3L33.3 78.7M33.3 39.3L16.7 78.7M16.7 78.7L33.3 118.0M33.3 78.7L16.7 118.0M16.7 118.0L33.3 157.3M33.3 118.0L16.7 157.3M16.7 157.3L33.3 196.7M33.3 157.3L16.7 196.7M16.7 196.7L33.3 236.0M33.3 196.7L16.7 236.0M33.3 0.0L50.0 39.3M50.0 0.0L33.3 39.3M33.3 39.3L50.0 78.7M50.0 39.3L33.3 78.7M33.3 78.7L50.0 118.0M50.0 78.7L33.3 118.0M33.3 118.0L50.0 157.3M50.0 118.0L33.3 157.3M33.3 157.3L50.0 196.7M50.0 157.3L33.3 196.7M33.3 196.7L50.0 236.0M50.0 196.7L33.3 236.0M50.0 0.0L66.7 39.3M66.7 0.0L50.0 39.3M50.0 39.3L66.7 78.7M66.7 39.3L50.0 78.7M50.0 78.7L66.7 118.0M66.7 78.7L50.0 118.0M50.0 118.0L66.7 157.3M66.7 118.0L50.0 157.3M50.0 157.3L66.7 196.7M66.7 157.3L50.0 196.7M50.0 196.7L66.7 236.0M66.7 196.7L50.0 236.0M66.7 0.0L83.3 39.3M83.3 0.0L66.7 39.3M66.7 39.3L83.3 78.7M83.3 39.3L66.7 78.7M66.7 78.7L83.3 118.0M83.3 78.7L66.7 118.0M66.7 118.0L83.3 157.3M83.3 118.0L66.7 157.3M66.7 157.3L83.3 196.7M83.3 157.3L66.7 196.7M66.7 196.7L83.3 236.0M83.3 196.7L66.7 236.0M83.3 0.0L100.0 39.3M100.0 0.0L83.3 39.3M83.3 39.3L100.0 78.7M100.0 39.3L83.3 78.7M83.3 78.7L100.0 118.0M100.0 78.7L83.3 118.0M83.3 118.0L100.0 157.3M100.0 118.0L83.3 157.3M83.3 157.3L100.0 196.7M100.0 157.3L83.3 196.7M83.3 196.7L100.0 236.0M100.0 196.7L83.3 236.0"/><path class="k" d="M0.0 0V236M16.7 0V236M33.3 0V236M50.0 0V236M66.7 0V236M83.3 0V236M100.0 0V236"/><path d="M0.0 0V236M16.7 0V236M33.3 0V236M50.0 0V236M66.7 0V236M83.3 0V236M100.0 0V236"/><path class="k bar" d="M100 0V236"/><path class="bar" d="M100 0V236"/></svg></span></a><a class="door d2" href="#estates" aria-label="Estates"><img class="view" src="img-roomv.jpg" alt=""><span class="leaf"><img src="img-wle.jpg" alt=""></span></a></div><div class="hello"><p>Jeff Michels</p><h1>I make beautiful things work</h1></div><button type="button" id="again">Play it again</button></div></div>
 <div id="hotels" data-site="Jeff Michels, Hotels" hidden>
 <style>
 .top{display:flex;justify-content:space-between;align-items:center;padding-block:22px;gap:16px}
@@ -80,43 +90,24 @@ img{display:block;max-width:100%;height:auto} .wrap{max-width:1200px;margin:auto
 .say{text-align:center;padding-block:clamp(14px,3vh,40px) clamp(14px,3vh,34px)}
 .say h1{font-size:clamp(38px,6vw,76px);line-height:1.02}
 .say p{margin:16px auto 0;font-size:clamp(17px,1.5vw,20px);max-width:44ch;text-wrap:balance}
-.house{display:block;width:100%;flex:1 1 300px;min-height:270px;overflow:visible;margin-top:auto}
-.house a .dim{fill:#0c1a26;opacity:0;transition:opacity .25s;animation:lamp 1s backwards}
-.house a:nth-of-type(1) .dim{animation-delay:.3s}.house a:nth-of-type(2) .dim{animation-delay:.6s}.house a:nth-of-type(3) .dim{animation-delay:.9s}.house a:nth-of-type(4) .dim{animation-delay:1.2s}.house a:nth-of-type(5) .dim{animation-delay:1.5s}
-@keyframes lamp{0%,40%{opacity:.82}52%{opacity:.2}60%{opacity:.7}100%{opacity:0}}
-.house:hover a:not(:hover) .dim{opacity:.5}.house a:focus-visible{outline:none}.house a:focus-visible .edge{stroke:#fff;stroke-width:6}
-.lawn{background:#12202b;color:#fff;position:relative}.lawn ul{display:flex;flex-wrap:wrap;justify-content:center;gap:4px clamp(18px,3.4vw,48px);list-style:none;margin:0 auto;padding-block:16px}
-.lawn a{display:block;padding:10px 0;text-decoration:none;font-weight:500}.lawn a:hover{text-decoration:underline}
-@media(max-width:480px){.top>a{font-size:18px}.top nav{gap:10px}.top nav a{font-size:14px;white-space:nowrap}}
-@media(max-width:600px){.hero{min-height:0}.house{flex:none;height:78vw}.lawn ul{justify-content:flex-start;gap:0 26px}.say{text-align:left}.say p{margin-inline:0}}
+.hero{background:#b6d3c7;color:#33211a;min-height:0;display:block}#hotels{--d:Jost,Futura,sans-serif;--ink:#33211a;background:#fbf3e1}#hotels h1{font-family:Lob,Georgia,serif}#hotels h2,#hotels h3{font-weight:600;letter-spacing:-.02em}#hotels .facts b,#hotels .top>a{font-weight:600}#hotels #library .big{font-weight:600;line-height:1.35}
+.desk{position:relative;overflow:hidden}.desk>img{width:100%;height:clamp(420px,66svh,820px);object-fit:cover;object-position:50% 78%}
+.bell{position:absolute;bottom:calc(clamp(120px,14vw,220px)*-.2);left:0;width:clamp(120px,14vw,220px);aspect-ratio:1;background:url(img-dog.webp) 0 0/600% 100%;animation:step .55s steps(6) infinite,stroll 15s linear infinite}
+@keyframes step{to{background-position:120% 0}}@keyframes stroll{from{transform:translateX(-30vw)}to{transform:translateX(120vw)}}
+#contact{position:relative}#contact .sign{width:clamp(170px,20vw,270px);margin:0 auto 28px}
+@media(max-width:480px){.top nav{gap:10px}.top nav a{font-size:14px;white-space:nowrap}.top>a{font-size:18px}}
+@media(max-width:600px){.say{text-align:left}.say p{margin-inline:0}}
 </style>
 <header class="hero" id="top">
   <div class="wrap top"><a href="#top">Jeff Michels</a><nav aria-label="Main"><a href="#guest-room">Work</a><a href="#library">About</a><a href="#contact">Contact</a><a href="#entrance">All doors</a></nav></div>
-  <div class="wrap say"><h1>Hotels worth staying for</h1><p>I have bought them, redesigned them and run them. The doors are open, so do look around.</p></div>
-  <svg class="house" viewBox="116 36 768 562" preserveAspectRatio="xMidYMax meet" role="group" aria-label="A house cut open to show five rooms. Choose one to visit.">
-    <defs>
-      <path id="pine" d="M0 0l11 34 8 2-5 5 22 38 9-1-4 8 4 8-18-7-3 8-12-10-6 5v18l24 42 14 2-7 6 6 9-20-6-5 8-9-9-3 5v24l26 48 16 3-9 6 5 9-24-7-3 10-11-11v54H-6v-54l-10 10-5-9-22 8 5-11-10-3 17-5 25-46v-26l-6 6-8-8-18 8 4-11-8-4 14-4 22-40V83l-8-6-11 11-3-8-17 7 4-9-6-5 11-3 22-36-4-6 8-2z"/>
-      <g id="palm"><path fill="#8a5a3c" d="M-7 0Q2-110-4-206l9-1Q12-110 9 0z"/><g fill="#33695c"><path d="M0-206Q-50-250-104-190Q-52-216 0-206z"/><path d="M0-206Q-64-222-86-140Q-52-192 0-206z"/><path d="M0-206Q50-250 104-190Q52-216 0-206z"/><path d="M0-206Q64-222 86-140Q52-192 0-206z"/></g><g fill="#4d8a78"><path d="M0-206Q-34-280-88-254Q-34-250 0-206z"/><path d="M0-206Q34-280 88-254Q34-250 0-206z"/><path d="M0-206Q-30-180-36-128Q-8-168 0-206z"/><path d="M0-206Q30-180 36-128Q8-168 0-206z"/><path d="M0-206Q-14-262 10-290Q20-250 0-206z"/></g></g>
-      <g id="lemon"><path fill="#8a5a3c" d="M-4-112h8v76h-8z"/><circle cy="-128" r="46" fill="#5f9379"/><path fill="#74a68b" d="M-34-150a46 46 0 0 1 60-14 40 40 0 0 0-60 14z"/><g fill="#ffd84a"><ellipse cx="-22" cy="-122" rx="7" ry="9"/><ellipse cx="14" cy="-108" rx="7" ry="9"/><ellipse cx="22" cy="-142" rx="7" ry="9"/><ellipse cx="-8" cy="-152" rx="7" ry="9"/></g><path fill="#fff" d="M-28-40h56v10h-5L18 0h-36l-5-30h-5z"/><path fill="#e6d8cf" d="M14-30h9L18 0h-9z"/></g>
-      <pattern id="books" width="64" height="30" patternUnits="userSpaceOnUse"><path fill="#7a4a24" d="M0 0h64v30H0z"/><path fill="#1f5a48" d="M2 6h8v21H2z"/><path fill="#c2573a" d="M11 3h6v24h-6z"/><path fill="#f7e9c8" d="M18 8h9v19h-9z"/><path fill="#1d3252" d="M28 4h7v23h-7z"/><path fill="#5a2a4a" d="M36 7h10v20H36z"/><path fill="#e2a24c" d="M47 5h5v22h-5zM53 9h8v18h-8z"/></pattern>
-    </defs>
-    <circle cx="1010" cy="250" r="92" fill="#fff1d6"/><g><use href="#palm" transform="translate(-300 596) scale(1.35)"/><use href="#palm" transform="translate(-130 596) scale(.95)"/><use href="#palm" transform="translate(1180 596) scale(1.2)"/><use href="#palm" transform="translate(1390 596) scale(1.45)"/><use href="#lemon" transform="translate(64 594)"/><use href="#lemon" transform="translate(-36 594) scale(.8)"/><use href="#lemon" transform="translate(936 594)"/><use href="#lemon" transform="translate(1038 594) scale(.8)"/></g>
-    <path fill="#12202b" d="M-3000 592c700-6 1400 4 3000-2s3000 4 4000 2v20H-3000z"/>
-    <path fill="#fff" d="M650 44h46v50h-46z"/><path fill="#d6e6ef" d="M684 44h12v50h-12z"/>
-    <path fill="#3f5d73" d="M214 96h572l54 144H160z"/><path fill="#2f485b" d="M206 88h588v10H206zM140 236h720v12H140z"/><path fill="#fff" d="M148 240h704v354H148z"/><path fill="#d6e6ef" d="M842 246h10v348h-10z"/>
-    <a href="#library" aria-label="The library: about Jeff">
-      <clipPath id="at"><path d="M236 110h528l46 124H190z"/></clipPath><g clip-path="url(#at)"><path fill="#f3cf86" d="M190 60h620v180H190z"/><path fill="url(#books)" d="M256 144h128v90H256zM640 144h128v90H640z"/><g transform="translate(-86 24)"><circle cx="500" cy="122" r="27" fill="#fff"/><circle cx="500" cy="122" r="21" fill="#9ccbe4"/><path stroke="#fff" stroke-width="4" d="M500 100v44M478 122h44"/></g><path fill="#28668a" d="M446 176q0-14 14-14h30q14 0 14 14v48h-58z"/><path fill="#3583ad" d="M438 196h16v34h-16zM496 196h16v34h-16zM450 204h50v22h-50z"/><path fill="none" stroke="#12202b" stroke-width="4" d="M548 230v-62"/><path fill="#fff" d="M532 172l7-24h18l7 24z"/><path fill="#7a4a24" d="M190 230h620v6H190z"/></g><path class="dim edge" d="M236 110h528l46 124H190z"/></a>
-    <a href="#guest-room" aria-label="The guest room: a motel becomes a hotel"><g transform="translate(160 252)"><path fill="#e8efe9" d="M0 0h334v164H0z"/><path fill="#bd8a50" d="M0 72h334v92H0z"/><path stroke="#a67640" stroke-width="2" d="M66 72v92M140 72v92M214 72v92M284 72v92"/><path fill="#fff" stroke="#12202b" stroke-width="3" d="M216 10h44v54h-44z"/><use href="#pine" transform="translate(238 16) scale(.16 .145)" fill="#12202b"/><path fill="#fff" d="M14 104h144v34H14z"/><path fill="#f6f8fa" d="M14 88h44q8 0 8 10v12H14z"/><path fill="#7d93a8" d="M78 104h80v34H78z"/><path fill="#12202b" d="M10 138h152v12H10zM144 52h12v20h-12zM146 48l22-8 4 9-22 9z"/><path fill="#0d5f49" d="M196 84q0-10 10-10h104q10 0 10 10v34H196z"/><path fill="#128064" d="M190 108h136v28H190z"/><path stroke="#12202b" stroke-width="5" d="M202 136v16M314 136v16"/><path fill="#1f3f35" d="M0 152h334v12H0z"/></g><path class="dim edge" d="M160 252h334v164H160z"/></a>
-    <a href="#study" aria-label="The study: AI-assisted hiring"><g transform="translate(504 252)"><path fill="#5a2a4a" d="M0 0h334v164H0z"/><path fill="none" stroke="#f0a9b8" stroke-width="2.5" d="M34 34L84 60 130 32l22 48M84 60l10 44"/><g fill="#fbe7ea"><path d="M18 20h32v24H18zM116 18h32v24h-32zM136 74h32v24h-32z"/></g><path fill="#f0a9b8" d="M68 48h32v24H68z"/><path fill="#fbe7ea" d="M78 94h32v24H78z"/><g fill="#5a2a4a"><circle cx="34" cy="29" r="5"/><circle cx="132" cy="27" r="5"/><circle cx="84" cy="57" r="5"/><circle cx="152" cy="83" r="5"/><circle cx="94" cy="103" r="5"/></g><path fill="#f0a9b8" opacity=".22" d="M286 44l-74 68h112z"/><path fill="none" stroke="#fbe7ea" stroke-width="4" d="M306 112V60q0-18-20-18"/><path fill="#f0a9b8" d="M272 48l14-16 16 16z"/><path fill="#12202b" d="M206 60h74v46h-74zM238 106h10v8h-10z"/><path fill="#fff" d="M211 65h64v36h-64z"/><path fill="#5a2a4a" d="M217 72h26v5h-26zM217 81h44v4h-44zM217 89h36v4h-36z"/><path fill="#f0a9b8" d="M262 70h8v8h-8z"/><path fill="#e2a24c" d="M188 112h136v8H188z"/><path stroke="#e2a24c" stroke-width="6" d="M200 120v32M312 120v32"/><path fill="#34162b" d="M0 152h334v12H0z"/></g><path class="dim edge" d="M504 252h334v164H504z"/></a>
-    <a href="#front-desk" aria-label="The front desk: doubling direct bookings"><g transform="translate(160 426)"><path fill="#1d3252" d="M0 0h334v166H0z"/><path fill="#2c4770" d="M178 14h138v80H178z"/><g id="hk" fill="#ffb27a"></g><path stroke="#ffb27a" stroke-width="3" d="M46 0v34M106 0v34"/><path fill="#ffb27a" d="M28 50q0-18 18-18t18 18zM88 50q0-18 18-18t18 18z"/><path fill="#ffb27a" opacity=".18" d="M30 50h32l22 104H8zM90 50h32l22 104H68z"/><path fill="#fff" d="M30 100h270v10H30z"/><path fill="#b98550" d="M40 110h250v44H40z"/><path stroke="#a06f3c" stroke-width="3" d="M90 110v44M140 110v44M190 110v44M240 110v44"/><path fill="#ffb27a" d="M128 98q0-14 15-14t15 14zM141 79h4v6h-4z"/><path fill="#0f1d33" d="M0 154h334v12H0z"/></g><path class="dim edge" d="M160 426h334v166H160z"/></a>
-    <a href="#front-hall" aria-label="The front hall: travel, planned properly"><g transform="translate(504 426)"><path fill="#c9593a" d="M0 0h334v166H0z"/><path fill="#fff3dc" d="M30 154V66q0-42 42-42t42 42v88z"/><path fill="#9ccbe4" d="M40 154V66q0-32 32-32t32 32v88z"/><circle cx="80" cy="96" r="15" fill="#fff1d6"/><path fill="#28668a" d="M40 110h64v44H40z"/><path fill="#fff3dc" d="M146 20h164v62H146z"/><path fill="#9ccbe4" d="M156 34q26-12 40 4t-4 22q-28 4-36-8zM232 30q42-8 62 8t-12 30q-34 2-50-14z"/><path fill="none" stroke="#c9593a" stroke-width="3" stroke-dasharray="6 5" d="M180 48q44-34 88 4"/><circle cx="180" cy="48" r="4" fill="#12202b"/><circle cx="268" cy="52" r="4" fill="#12202b"/><path fill="#7a3a22" d="M190 118h92v36h-92z"/><path fill="#f3cf86" d="M204 118h8v36h-8zM260 118h8v36h-8z"/><path fill="#1f5a48" d="M204 92h66v26h-66z"/><path fill="#fff3dc" d="M232 84h12v4h-12zM228 84h4v8h-4zM244 84h4v8h-4z"/><path fill="#1d3252" d="M290 104h26v50h-26z"/><path fill="none" stroke="#1d3252" stroke-width="4" d="M296 104V90h14v14"/><path fill="#7d2f1c" d="M0 154h334v12H0z"/></g><path class="dim edge" d="M504 426h334v166H504z"/></a>
-  </svg>
-  <nav class="lawn" aria-label="Rooms"><ul class="wrap"><li><a href="#guest-room">The guest room</a></li><li><a href="#front-desk">The front desk</a></li><li><a href="#study">The study</a></li><li><a href="#front-hall">The front hall</a></li><li><a href="#library">The library</a></li></ul></nav>
+  <div class="wrap say"><h1>Hotels worth staying for</h1><p>I have bought them, redesigned them and run them. Ring the bell any time.</p></div>
+  <div class="desk"><img src="img-desk2.jpg" alt="A hotel reception: a wall of brass room keys, a walnut desk, two lamps and two luggage carts" width="2000" height="960"><span class="bell" aria-hidden="true"></span></div>
 </header>
 <main>
 <style>
-#guest-room{--a:#f0b387;background:#174637;color:#f3f7f2;padding-bottom:0}
-#guest-room .lead{display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(32px,6vw,88px);margin-bottom:clamp(36px,5vw,64px)}
+#guest-room{--a:#eeb95c;background:#234a3b;color:#f3f7f2;padding-bottom:0}
+#guest-room .lead{text-align:left;padding-block:0;display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(32px,6vw,88px);margin-bottom:clamp(36px,5vw,64px)}
+#guest-room .lead p{font:17px/1.6 Figtree,sans-serif;margin:0 0 1em;max-width:60ch}#guest-room .lead .where{margin-bottom:14px}
 #guest-room img{width:100%;height:min(78vh,780px);object-fit:cover;object-position:30% 45%}
 @media(max-width:800px){#guest-room .lead{grid-template-columns:minmax(0,1fr)}#guest-room img{height:92vw;object-position:20% 50%}}
 </style>
@@ -128,9 +119,9 @@ img{display:block;max-width:100%;height:auto} .wrap{max-width:1200px;margin:auto
   <img src="img-wall.jpg" alt="Jeff Michels leaning against a white wall painted with a tall black pine and the hand-lettered word Lumberjack" width="1300" height="926">
 </section>
 <style>
-#front-desk{--a:#ffb27a;--on:#1d3252;background:#1d3252;color:#eef3fb}
+#front-desk{--a:#eeb95c;--on:#1d3252;background:#1d3252;color:#eef3fb}
 .rack{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(5px,.9vw,12px);background:#14253f;padding:clamp(16px,2.6vw,34px);border-radius:8px}
-.rack svg{width:100%;aspect-ratio:1/1.35;overflow:visible}.rack .k{fill:#ffb27a;transition:opacity .3s,transform .3s;transform-origin:50% 0}.rack .off{opacity:0;transform:rotate(14deg)}
+.rack svg{width:100%;aspect-ratio:1/1.35;overflow:visible}.rack .k{fill:#eeb95c;transition:opacity .3s,transform .3s;transform-origin:50% 0}.rack .off{opacity:0;transform:rotate(14deg)}
 .read{margin-top:18px;font-size:17px}
 </style>
 <section class="room" id="front-desk"><div class="wrap two">
@@ -142,10 +133,10 @@ img{display:block;max-width:100%;height:auto} .wrap{max-width:1200px;margin:auto
     <p>No magic, only housekeeping: a better booking engine, a website people could finish using, a loyalty program called Sonora Rewards, and a front desk rewarded for picking up the phone.</p></div>
 </div></section>
 <style>
-#study{--a:#f4b3c0;background:#4d2340;color:#fdf2f4}
+#study{--a:#eeb95c;background:#46291a;color:#fbf0dc}
 #study img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%}
 .flow{list-style:none;margin:28px 0 0;padding:0}.flow li{position:relative;padding:0 0 18px 34px}.flow li::before{content:"";position:absolute;left:0;top:6px;width:15px;height:15px;border-radius:50%;background:var(--a)}.flow li:not(:last-child)::after{content:"";position:absolute;left:6.5px;top:21px;bottom:-6px;width:2px;background:var(--a)}
-.flow .me::before{background:#fff;box-shadow:0 0 0 4px #4d2340,0 0 0 6px #fff}
+.flow .me::before{background:#fff;box-shadow:0 0 0 4px #46291a,0 0 0 6px #fff}
 </style>
 <section class="room" id="study"><div class="wrap two">
   <div><p class="where">The study</p><h2>Software does the sorting, a person does the choosing</h2>
@@ -155,8 +146,8 @@ img{display:block;max-width:100%;height:auto} .wrap{max-width:1200px;margin:auto
   <img src="img-steps.jpg" alt="Jeff Michels sitting on wooden steps with a laptop" width="1000" height="1275" loading="lazy">
 </div></section>
 <style>
-#front-hall{--a:#12202b;--on:#f7d9a8;background:#e9875f;color:#12202b}
-.card{background:#fff5e3;padding:clamp(24px,4vw,52px);border-radius:4px;box-shadow:0 2px 0 #b85a38,0 24px 50px #7d2f1c55;min-height:430px;display:flex;flex-direction:column}
+#front-hall{--a:#12202b;--on:#f7d9a8;background:#dca23a;color:#2a1a12}
+.card{background:#fff5e3;padding:clamp(24px,4vw,52px);border-radius:4px;box-shadow:0 2px 0 #a8741c,0 24px 50px #6b471555;min-height:430px;display:flex;flex-direction:column}
 .card[data-v=guest]{justify-content:center;text-align:center}.card h3{font-size:clamp(34px,4.6vw,54px)}.card p{margin:14px 0 0;max-width:none}
 .card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 22px}.card dt{font:400 20px/1.35 var(--d);white-space:nowrap;text-align:right}.card dd{margin:0;line-height:1.45;padding-top:2px}
 .small{font-size:14px;margin:14px 0 0}
@@ -168,13 +159,13 @@ img{display:block;max-width:100%;height:auto} .wrap{max-width:1200px;margin:auto
   <div><div class="sw" id="view"><button type="button" aria-pressed="true" data-v="guest">What the guest sees</button><button type="button" aria-pressed="false" data-v="host">What I see</button></div>
     <div class="card" id="card" data-v="guest" aria-live="polite"></div><p class="small">An imagined evening. The real ones are confidential.</p></div>
 </div></section>
-<section class="room" id="h-work" style="background:#f9c6a1"><div class="wrap"><h2>Case studies</h2><div data-work></div></div></section>
+<section class="room" id="h-work" style="background:#9dbcb8"><div class="wrap"><h2>Case studies</h2><div data-work></div></div></section>
 <style>
-#library{--a:#12607f;background:#fff}#library .two{align-items:start}
+#library{--a:#96372a;background:#fbf3e1}#library .two{align-items:start}
 #library .big{font:400 clamp(21px,2vw,26px)/1.45 var(--d)}
 #library img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:44% 50%}
 .cv{margin:clamp(48px,7vw,96px) 0 0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px)}.cv h3{font-size:28px;margin-bottom:18px}
-.cv ul{list-style:none;margin:0;padding:0}.cv li{padding:14px 0;border-top:1px solid #c9d8e1}.cv li b{font-weight:600;display:block}.cv li span{color:#41525f}
+.cv ul{list-style:none;margin:0;padding:0}.cv li{padding:14px 0;border-top:1px solid #d9c9a6}.cv li b{font-weight:600;display:block}.cv li span{color:#41525f}
 @media(max-width:800px){.cv{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="room" id="library"><div class="wrap">
@@ -201,14 +192,13 @@ img{display:block;max-width:100%;height:auto} .wrap{max-width:1200px;margin:auto
 </div></section>
 </main>
 <style>
-#contact{background:var(--sky);overflow:hidden;text-align:center}#contact .wrap{padding-block:clamp(64px,9vw,120px) 0}
+#contact{background:#96372a;color:#fbeccb;overflow:hidden;text-align:center}#contact .wrap{padding-block:clamp(64px,9vw,120px)}
 #contact h2{font-size:clamp(36px,5.4vw,64px)}#contact p{margin:18px auto 30px}
-.act{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}.act a,.act button{display:inline-flex;align-items:center;font:600 17px Figtree,sans-serif;min-height:52px;padding:12px 26px;border-radius:99px;border:2px solid var(--ink);background:none;color:var(--ink);text-decoration:none;cursor:pointer}.act .go{background:var(--ink);color:#fff}
-.trees{display:block;width:100%;height:clamp(150px,20vw,260px);margin-top:20px}.foot{background:#12202b;color:#cfdde6;font-size:14px;padding:18px 0 26px}.foot .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+.foot{background:#33211a;color:#cfdde6;font-size:14px;padding:18px 0 26px}.foot .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
 </style>
-<footer><section id="contact"><div class="wrap"><h2>Come in, sit down</h2><p>If you have a house, a hotel or a company that ought to run better, I would like to hear about it.</p>
+<footer><section id="contact"><div class="wrap"><img class="sign" src="img-dialS.webp" alt="" loading="lazy"><h2>Come in, sit down</h2><p>If you have a house, a hotel or a company that ought to run better, I would like to hear about it.</p>
   <div data-contact></div></div>
-  <svg class="trees" viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="690" cy="120" r="52" fill="#fff1d6"/><use href="#palm" transform="translate(90 194) scale(.6)"/><use href="#palm" transform="translate(900 194) scale(.62)"/><use href="#lemon" transform="translate(190 194) scale(.6)"/><use href="#lemon" transform="translate(260 194) scale(.45)"/><use href="#lemon" transform="translate(800 194) scale(.6)"/><path fill="#12202b" d="M0 190q500-10 1000 0v12H0z"/></svg></section>
+  </section>
   <div class="foot"><div class="wrap"><p class="own" style="margin-top:0!important" data-own></p></div></div></footer>
 </div>
 <style>
@@ -218,13 +208,13 @@ img{display:block;max-width:100%;height:auto} .wrap{max-width:1200px;margin:auto
 #estates h1{font-size:clamp(44px,6.4vw,92px);line-height:.98}#estates h2{font-size:clamp(38px,4.8vw,64px);line-height:1.02}
 .ebar{position:absolute;inset:0 0 auto;z-index:2}.ebar .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-block:20px}.ebar a{text-decoration:none;padding:10px 0;white-space:nowrap}.ebar .wrap>a{font:500 27px var(--s)}.ebar nav{display:flex;gap:clamp(13px,3vw,36px)}
 .suite{position:relative}.suite>img{width:100%;height:min(78svh,860px);object-fit:cover;object-position:50% 62%}
-.elead{text-align:center;padding-block:clamp(40px,6vw,84px) clamp(64px,9vw,130px)}.elead p{font:500 clamp(22px,2.2vw,30px)/1.35 var(--s);margin:24px auto 0;max-width:34em;text-wrap:balance}.elead .how{font:400 17px/1.6 Figtree,sans-serif;margin-top:20px}
+.lead{text-align:center;padding-block:clamp(40px,6vw,84px) clamp(64px,9vw,130px)}.lead p{font:500 clamp(22px,2.2vw,30px)/1.35 var(--s);margin:24px auto 0;max-width:34em;text-wrap:balance}.lead .how{font:400 17px/1.6 Figtree,sans-serif;margin-top:20px}
 .crest{width:84px;height:84px;display:block;margin:0 auto 26px}
-@media(max-width:700px){.ebar .wrap>a{font-size:23px}.ebar nav a{font-size:15px}.ebar nav a:nth-child(2){display:none}.suite>img{height:56svh}.elead{text-align:left}.crest{margin-inline:0}.elead p{margin-inline:0}}
+@media(max-width:700px){.ebar .wrap>a{font-size:23px}.ebar nav a{font-size:15px}.ebar nav a:nth-child(2){display:none}.suite>img{height:56svh}.lead{text-align:left}.crest{margin-inline:0}.lead p{margin-inline:0}}
 </style>
 <div id="estates" data-site="Jeff Michels, Private Service" hidden>
 <div class="suite"><div class="ebar"><div class="wrap"><a href="#estates">Jeff Michels</a><nav aria-label="Estates"><a href="#folios">Service</a><a href="#e-about">About</a><a href="#e-contact">Contact</a><a href="#entrance">All doors</a></nav></div></div><img src="img-rooms.jpg" alt="A suite of panelled rooms opening one into the next, with sunlight across an oak floor"></div>
-<div class="wrap elead"><svg class="crest" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="none" stroke="#3d0d14" stroke-width="1.6"/><circle cx="50" cy="50" r="43" fill="none" stroke="#a07a3c"/><text x="50" y="63" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="40" font-weight="500" fill="#3d0d14">JM</text></svg><h1>A house should feel effortless</h1><p>Private service and estate management, for families with more than one front door.</p><p class="how">Full time, part time or by the project.</p></div>
+<div class="wrap lead"><svg class="crest" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="none" stroke="#3d0d14" stroke-width="1.6"/><circle cx="50" cy="50" r="43" fill="none" stroke="#a07a3c"/><text x="50" y="63" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="40" font-weight="500" fill="#3d0d14">JM</text></svg><h1>A house should feel effortless</h1><p>Private service and estate management, for families with more than one front door.</p><p class="how">Full time, part time or by the project.</p></div>
 <style>
 .serve{background:var(--ox);color:#f3e9dc}.serve .wrap{padding-block:clamp(64px,9vw,130px)}.serve ul{list-style:none;padding:0;margin:clamp(36px,5vw,72px) 0 0}.serve li{display:grid;grid-template-columns:5fr 7fr;gap:8px clamp(24px,6vw,90px);align-items:baseline;border-top:1px solid #7d4a3f;padding:22px 0}.serve li:last-child{border-bottom:1px solid #7d4a3f}.serve h3{font-size:clamp(28px,3vw,40px)}.serve p{margin:0}
 @media(max-width:700px){.serve li{grid-template-columns:minmax(0,1fr)}}
@@ -275,7 +265,7 @@ img{display:block;max-width:100%;height:auto} .wrap{max-width:1200px;margin:auto
 .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(16px,2.4vw,34px);margin-top:clamp(26px,3vw,44px)}.cards button{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;color:inherit;font:inherit;text-align:left}.cards img{width:100%;aspect-ratio:4/3;box-shadow:0 16px 40px #0003;transition:transform .3s}.cards button:hover img{transform:translateY(-5px)}.cards span{display:block;padding-top:14px;font-weight:500}
 [data-contact]{margin-top:28px}.ask{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}.ask button,.ask a{display:inline-flex;align-items:center;font:600 17px Figtree,sans-serif;min-height:52px;padding:12px 28px;border:1.5px solid currentColor;background:none;color:inherit;text-decoration:none;cursor:pointer}
 .own{font-size:14px!important;line-height:1.5!important;margin:clamp(48px,6vw,90px) auto 0!important;opacity:.85;max-width:70ch;font-family:Figtree,sans-serif!important}
-dialog{border:0;padding:0;color:#12202b;max-width:none;max-height:none}dialog::backdrop{background:#0b0f14e8}#show::backdrop{background:#0b0f14}
+dialog{border:0;padding:0;color:#12202b;max-width:none;max-height:none}dialog::backdrop{background:#0b0f14e8}
 #show{background:none;width:100vw;height:100dvh;overflow:hidden}#show .rl{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}#show .rl img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;padding:64px 20px 84px;scroll-snap-align:center}#show .x,#show .b button{background:#fff;color:#12202b;border:0;font:600 16px Figtree,sans-serif;min-height:46px;padding:0 20px;cursor:pointer}#show .x{position:absolute;top:10px;right:14px}#show .b{position:absolute;bottom:18px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:20px;color:#fff}#show .b button:disabled{opacity:.4}
 #gate{width:min(440px,92vw);padding:30px;border-radius:10px;font-size:17px}#gate h3{font:400 29px/1.1 var(--d);margin:0 0 8px}#gate .pics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}#gate .pics button{aspect-ratio:1;border:1.5px solid #cbd5dc;border-radius:8px;background:#f7f4ee;cursor:pointer;padding:16%}#gate .pics button:hover{border-color:#12202b}#gate svg{width:100%;height:100%;display:block;fill:#12202b}#gate .lnk{background:none;border:0;font:inherit;font-size:15px;text-decoration:underline;cursor:pointer;padding:10px 0;color:inherit}#gate input[type=text]{font:inherit;width:100%;padding:12px;border:1.5px solid #8b99a3;border-radius:6px;margin:8px 0}#gate .ok a,#gate .ok button,#gate .sub2{display:block;width:100%;text-align:center;font:600 17px Figtree,sans-serif;padding:15px;margin-top:10px;border:1.5px solid #12202b;border-radius:6px;background:#fff;color:#12202b;text-decoration:none;cursor:pointer}#gate .ok a:first-of-type{background:#12202b;color:#fff}#gate .msg{min-height:1.5em;margin:0;color:#9b1c1c}.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,28px)}.gal img{width:100%;aspect-ratio:3/4;object-fit:cover}.gal h3{font-size:34px!important;margin:20px 0 8px}.gal p{margin:0}
 @media(max-width:700px){.cards,.gal{grid-template-columns:minmax(0,1fr)}.gal img{aspect-ratio:4/3}.ask{flex-direction:column;align-items:stretch}.ask>*{justify-content:center}}
@@ -285,8 +275,7 @@ dialog{border:0;padding:0;color:#12202b;max-width:none;max-height:none}dialog::b
 <script>
 {
   const $=s=>document.querySelector(s);
-  let h='';for(let y=0;y<4;y++)for(let x=0;x<8;x++)if((x*3+y*5)%7>1)h+=`<path d="M${190+x*15.5} ${22+y*18}h5v10h-5z"/>`;
-  $('#hk').innerHTML=h;
+  
   // Spread the keys evenly over the rack rather than filling rows.
   const order=[...Array(100).keys()].sort((a,b)=>(a*37%100)-(b*37%100));
   $('#rack').innerHTML=Array.from({length:100},()=>'<svg viewBox="0 0 20 27" aria-hidden="true"><circle cx="10" cy="3" r="2" fill="#5d7699"/><path class="k" fill-rule="evenodd" d="M10 3a6 6 0 0 1 2 11.600V25H8v-2h-3v-3h3v-5.400A6 6 0 0 1 10 3zm0 3.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5z"/></svg>').join('');
@@ -315,9 +304,9 @@ dialog{border:0;padding:0;color:#12202b;max-width:none;max-height:none}dialog::b
     e.preventDefault();if(busy)return;const to=d.getAttribute('href');
     if(calm){location.hash=to;return}
     busy=true;d.classList.add('open');
-    setTimeout(()=>{const a=d.querySelector('.jamb').getBoundingClientRect(),b=stage.getBoundingClientRect();
-      stage.style.transformOrigin=`${a.left+a.width/2-b.left}px ${a.top+a.height*.55-b.top}px`;stage.style.transform='scale(7)';stage.classList.add('in')},620);
-    setTimeout(()=>{busy=false;location.hash=to},1560);
+    setTimeout(()=>{const a=d.getBoundingClientRect(),b=stage.getBoundingClientRect();
+      stage.style.transformOrigin=`${a.left+a.width/2-b.left}px ${a.top+a.height*.55-b.top}px`;stage.style.transform='scale(7)';stage.classList.add('in')},800);
+    setTimeout(()=>{busy=false;location.hash=to},1850);
   }));
 }
 </script>
@@ -351,6 +340,57 @@ dialog{border:0;padding:0;color:#12202b;max-width:none;max-height:none}dialog::b
   const fail=f=>{miss++;if(miss%3===0){body.innerHTML=`<h3 id="gt">One moment</h3><p>Please wait ten seconds, then try again.</p>${shutB}`;setTimeout(()=>f(),10000)}else f('Not quite. Please try again.')};
   const quiz=(note='')=>{const a=2+(Math.random()*7|0),b=2+(Math.random()*7|0);body.innerHTML=`<h3 id="gt">A small question</h3><form><label>What is ${a} plus ${b}?<input type="text" inputmode="numeric" autocomplete="off"></label><p class="msg" role="status">${note}</p><button class="sub2">Continue</button></form>${shutB}`;body.querySelector('form').onsubmit=e=>{e.preventDefault();if(+body.querySelector('input').value===a+b){passed=true;open()}else fail(quiz)}};
   document.addEventListener('click',e=>{if(e.target.closest('[data-shut]'))G.close();if(e.target.closest('[data-gate]')){passed?open():puzzle();G.showModal()}});
+}
+</script>
+<script>
+{
+  // The lobby farce: three greeters, one collision, two exits. Stepped at 12 frames a second, like stop motion.
+  const set=document.querySelector('.set'),home=document.getElementById('entrance'),mk=(c,h='')=>{const e=document.createElement('span');e.className='actor '+c;e.innerHTML=h;set.append(e);return e};
+  const el={cloche:mk('cloche','<i></i>'),dog:mk('dog','<i></i>'),robot:mk('robot','<i></i>'),goose:mk('goose','<i></i>'),bonk:mk('bonk','<b>Bonk!</b>'),honk:mk('honk','<b>Honk!</b>')};
+  const FEET={dog:.735,robot:.885,goose:.89};
+  let raf=0,t0=0,last=-1,ready=false;
+  const plan=()=>{
+    const W=set.offsetWidth,H=set.offsetHeight,tall=H>W,sz=tall?29:11.8,u=sz/9.6,fd=tall?90.9:86.3,fg=fd+(tall?2.6:5.2),D=tall?[16.3,50,83.7]:[32.66,50,67.34];
+    const half=50*innerWidth/W,L=50-half-sz*.7,R=50+half+sz*.7,b=50,gap=4.6*u;
+    // [time, x, foot, scale, gait, sprite, facing]
+    return{W,H,sz,u,fg,R,
+      dog:[[1.2,D[0],fd,.74,'trot','dog',1],[1.8,D[0]+1*u,fg,1,'trot','dog',1],[3.3,b-gap,fg,1,'run','dog',1],[3.4,b-gap,fg,1,'flip','dog',1],[4.1,b-gap-6*u,fg,1,'still','dog',1],[4.8,b-gap-6*u,fg,1,'run','dog',-1],[6.1,L,fg,1,'off','dog',1],[6.9,L,fg+.8,1.06,'run','dog',1],[9.1,R,fg+.8,1.06,'off','dog',1]],
+      goose:[[1.9,D[2],fd,.74,'waddle','goose',-1],[2.4,D[2]-1*u,fg,1,'waddle','goose',-1],[3.4,b+gap,fg,1,'leap','flap',-1],[4.1,b+gap+3*u,fg,1,'flap','flap',-1],[4.9,b+gap+3*u,fg,1,'flaprun','flap',-1],[6.5,L,fg,1,'off','flap',1],[7.3,L,fg-.6,1,'flaprun','flap',1],[9.4,R,fg-.6,1,'off','flap',1]],
+      robot:[[1.5,D[1],fd,.74,'clank','robot',1],[2.5,b,fg,1,'beep','robot',1],[3.4,b,fg,1,'spin','robot',1],[4.7,b,fg,1,'dizzy','robot',1],[5.3,b,fg,1,'clank','march',1],[6.2,b+5*u,fg,1,'beep','march',-1],[6.6,b+5*u,fg,1,'clank','march',-1],[7.2,b+3*u,fg,1,'beep','robot',1],[8.0,b+3*u,fg,1,'spin','robot',1],[8.7,b+5*u,fg,1,'clank','march',1],[11.4,R,fg,1,'off','march',1]]};
+  };
+  let P;
+  const put=(e,x,foot,size,ff,tf,o=1)=>{const s=size/100*P.W;e.style.cssText=`width:${s}px;height:${s}px;opacity:${o};transform:translate(${x/100*P.W-s/2}px,${foot/100*P.H-s*ff}px) ${tf};transform-origin:50% ${ff*100}%;z-index:${3+Math.round(foot*10)}`};
+  const draw=t=>{
+    for(const n of['dog','goose','robot']){const K=P[n],e=el[n];let i=-1;while(i+1<K.length&&K[i+1][0]<=t)i++;
+      const a=K[Math.max(i,0)],z=K[Math.min(i+1,K.length-1)];if(i<0||a[4]==='off'){e.style.opacity=0;continue}
+      const p=z[0]>a[0]?(t-a[0])/(z[0]-a[0]):0,g=a[4],x=a[1]+(z[1]-a[1])*p;let y=a[2]+(z[2]-a[2])*p,sc=a[3]+(z[3]-a[3])*p,rot=0,sx=a[6],hz=8,up=0;
+      if(g==='trot'){hz=11;rot=3*Math.sin(t*14);up=.5*Math.abs(Math.sin(t*14))}
+      if(g==='run'){hz=20;rot=7*Math.sin(t*19);up=1.5*Math.abs(Math.sin(t*9.5))}
+      if(g==='waddle'){hz=9;rot=8*Math.sin(t*9)}
+      if(g==='flap'){hz=18;up=.9*Math.abs(Math.sin(t*16));rot=-5}
+      if(g==='flaprun'){hz=22;up=1.8*Math.abs(Math.sin(t*8));rot=5*Math.sin(t*15)*-1+sx*6}
+      if(g==='leap'){hz=22;up=9*Math.sin(Math.PI*p);rot=-sx*-14*Math.sin(Math.PI*p)}
+      if(g==='flip'){hz=12;up=5*Math.sin(Math.PI*p);rot=-360*p}
+      if(g==='clank'){hz=7;rot=8*Math.sign(Math.sin(t*9.2));up=.35*Math.abs(Math.sin(t*9.2))}
+      if(g==='beep'){hz=1.5;rot=2*Math.sign(Math.sin(t*5))}
+      if(g==='spin'){hz=14;const c=Math.cos(p*Math.PI*6);sx=Math.abs(c)<.15?.15:c;rot=10*Math.sin(p*18);up=1.2*Math.abs(Math.sin(p*9))}
+      if(g==='dizzy'){hz=4;rot=15*Math.sin(p*9)}
+      if(g==='still'){hz=0}
+      const im=e.firstChild;im.style.backgroundImage=`url(img-${a[5]}.webp)`;im.style.backgroundPosition=`${(Math.floor(t*hz)%6)*20}% 0`;
+      const k=(P.W/P.H)*P.u;put(e,x,y-up*.5*k*.45,P.sz*sc,FEET[n],`rotate(${rot}deg) scaleX(${sx})`);if(g==='flip')e.style.transformOrigin='50% 52%'}
+    // flying tray
+    if(t>3.4&&t<6.6){const u=P.u,q=t-3.4;let x=50+5*u+q*4*u,h=q<1?11*4*q*(1-q):q<1.5?2.4*4*((q-1)/.5)*(1-(q-1)/.5):0,r=q*420;if(q>1.5)x+=((q-1.5)/1.7)**1.3*(P.R-50-25*u+14*u);put(el.cloche,x,P.fg-h*(P.W/P.H)*u*.45,3.4*u,.62,`rotate(${r}deg)`)}else el.cloche.style.opacity=0;
+    const pop=(e,a,b,x,dy,w)=>{if(t>a&&t<b){const p=(t-a)/(b-a),s=p<.2?p/.2*1.15:1;put(e,x,P.fg-dy*(P.W/P.H)*.45*P.u,w*P.u,.5,`rotate(${-8+3*Math.sin(t*30)}deg) scale(${s})`);e.style.zIndex=3000;e.style.fontSize=w*P.u/100*P.W*.2+'px'}else e.style.opacity=0};
+    pop(el.bonk,3.4,4.3,50,21,9.5);pop(el.honk,4.35,5.3,50+P.u*9,20,7.5);if(t>7.95&&t<8.5)pop(el.bonk,7.95,8.5,50+P.u*4,21,9);
+  };
+  const stop=()=>{cancelAnimationFrame(raf);raf=0;Object.values(el).forEach(e=>e.style.opacity=0)};
+  const tick=now=>{if(home.hidden){stop();return}const t=(now-t0)/1000,f=Math.floor(t*12);if(f!==last){last=f;draw(f/12)}if(t<12)raf=requestAnimationFrame(tick);else stop()};
+  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const play=async()=>{stop();if(home.hidden)return;P=plan();if(calm){draw(2.6);return}
+    const lv=set.querySelectorAll('.leaf,.car,.needle');lv.forEach(e=>e.style.animation='none');
+    if(!ready){ready=true;await Promise.all(['dog','goose','robot','flap','march','cloche'].map(n=>{const i=new Image();i.src=`img-${n}.webp`;return i.decode().catch(()=>{})}))}
+    void set.offsetWidth;lv.forEach(e=>e.style.animation='');cancelAnimationFrame(raf);last=-1;t0=performance.now();raf=requestAnimationFrame(tick)};
+  document.getElementById('again').onclick=play;addEventListener('hashchange',()=>setTimeout(play,60));addEventListener('resize',()=>{P=plan()});play();
 }
 </script>
 </body>
